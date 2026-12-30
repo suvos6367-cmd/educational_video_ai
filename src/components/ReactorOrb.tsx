@@ -90,7 +90,7 @@ export function ReactorOrb() {
     }
 
     // readouts
-    ctx.font = '600 10px var(--font-mono, ui-monospace)';
+    ctx.font = '600 10px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillStyle = 'rgba(150, 220, 225, 0.75)';
     ctx.textAlign = 'center';
     ctx.fillText(
@@ -99,7 +99,7 @@ export function ReactorOrb() {
       cy + R * 1.58,
     );
     ctx.fillStyle = 'rgba(120, 240, 230, 0.95)';
-    ctx.font = '700 11px var(--font-display, ui-sans-serif)';
+    ctx.font = '700 11px system-ui, sans-serif';
     ctx.fillText(s.speaking ? 'VOICE OUT' : s.listening ? 'CAPTURING' : 'STANDBY', cx, cy + R * 1.42);
     ctx.restore();
   }, 34);

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b102b" />
+  <meta name="description" content="A little New Year 2027 surprise, made with all my love for Sraddha." />
+  <title>Happy New Year 2027, Sraddha ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Twilight sky + fireworks canvas -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="sky-glow" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
+  <!-- Balloon layers: behind and in front of content -->
+  <div class="balloon-layer balloon-layer--back" id="balloonsBack" aria-hidden="true"></div>
+  <div class="balloon-layer balloon-layer--front" id="balloonsFront" aria-hidden="true"></div>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <!-- Floating controls -->
+  <div class="controls">
+    <button class="icon-btn" id="musicBtn" type="button" aria-label="Play gentle music" title="Play a little tune">
+      <span class="icon-btn__glyph">♪</span>
+      <span class="icon-btn__label">Music</span>
+    </button>
+    <button class="icon-btn" id="balloonBtn" type="button" aria-label="Release love balloons" title="Release a bunch of love balloons">
+      <span class="icon-btn__glyph">🎈</span>
+      <span class="icon-btn__label">Release love</span>
+    </button>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__inner">
+        <p class="eyebrow"><span class="eyebrow__line"></span> A little world, made only for you <span class="eyebrow__line"></span></p>
+
+        <h1 class="hero__title">
+          <span class="hero__script">Happy New Year</span>
+          <span class="hero__year" aria-label="2027">2027</span>
+        </h1>
+
+        <p class="hero__to">To my dearest <span class="name">Sraddha</span> <span class="heart-pulse">♥</span></p>
+        <p class="hero__lead">
+          A new year, a new sky, a thousand new moments — and every single one of them
+          is sweeter because I get to share it with you.
+        </p>
+
+        <div class="hero__actions">
+          <button class="btn btn--primary" id="openLetterBtn" type="button">
+            <span>Open your love letter</span> <span aria-hidden="true">💌</span>
+          </button>
+          <button class="btn btn--ghost" id="releaseBtn" type="button">
+            <span>Release a love balloon</span> <span aria-hidden="true">🎈</span>
+          </button>
+        </div>
+
+        <p class="hero__hint">Psst… tap any balloon to pop it and find a little love note inside ♥</p>
+      </div>
+
+      <a class="scroll-cue" href="#letter" aria-label="Scroll to your letter">
+        <span>Scroll for your surprise</span>
+        <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- THE LETTER -->
+    <section class="section letter-section" id="letter">
+      <div class="section__heading reveal">
+        <span class="section__kicker">Just for you</span>
+        <h2>A letter from my heart to yours</h2>
+        <p>Take a moment, Sraddha… this one's all yours.</p>
+      </div>
+
+      <div class="letter-stage reveal">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the sealed love letter">
+          <div class="envelope__back"></div>
+          <div class="envelope__paper-peek">
+            <span>For Sraddha ♥</span>
+          </div>
+          <div class="envelope__front"></div>
+          <div class="envelope__flap"></div>
+          <div class="envelope__seal">♥</div>
+          <p class="envelope__caption">Tap the seal to open</p>
+        </div>
+
+        <article class="letter-card" id="letterCard" aria-hidden="true">
+          <div class="letter-card__inner">
+            <div class="letter-card__top">
+              <span class="letter-card__stamp">2027</span>
+              <span class="letter-card__date">January 1, 2027</span>
+            </div>
+            <p class="letter-card__salutation">My dearest Sraddha,</p>
+            <div class="letter-card__body">
+              <p>
+                As the year turns to 2027, I found myself thinking about what I want most
+                from the months ahead — and it wasn't a grand adventure or a perfect plan.
+                It was simply <em>you</em>, beside me, in all the ordinary, beautiful moments.
+              </p>
+              <p>
+                You have this quiet way of making the world feel warmer. A smile from you
+                can turn an exhausting day into one I'm grateful for, and even the smallest
+                conversation with you becomes my favourite part of the day. Being loved by
+                you feels like coming home, every single time.
+              </p>
+              <p>
+                So this year, I wish you laughter that comes easily, peace that stays,
+                dreams that keep getting closer, and a heart that always knows how deeply
+                it is cherished. I wish you every good thing — and I hope I get to be right
+                there cheering for you through all of it.
+              </p>
+              <p>
+                I don't need 2027 to be flawless. I just need you in it.
+              </p>
+            </div>
+            <p class="letter-card__closing">Happy New Year, my love. Here's to us, again and again.</p>
+            <div class="letter-card__sign">
+              <span class="letter-card__signature">Forever yours,</span>
+              <span class="letter-card__heart">♥</span>
+            </div>
+          </div>
+          <button class="letter-card__close" id="closeLetterBtn" type="button" aria-label="Fold the letter back">Fold back ✕</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- WISHES -->
+    <section class="section wishes-section" id="wishes">
+      <div class="section__heading reveal">
+        <span class="section__kicker">My 2027 wishes for you</span>
+        <h2>Little promises, big love</h2>
+      </div>
+      <div class="wishes-grid">
+        <div class="wish reveal">
+          <span class="wish__icon" aria-hidden="true">🌷</span>
+          <h3>Endless smiles</h3>
+          <p>May 2027 bring you reasons to smile so often that it becomes your default.</p>
+        </div>
+        <div class="wish reveal">
+          <span class="wish__icon" aria-hidden="true">✨</span>
+          <h3>Every dream</h3>
+          <p>May every quiet wish you keep in your heart find its way into your hands.</p>
+        </div>
+        <div class="wish reveal">
+          <span class="wish__icon" aria-hidden="true">🤍</span>
+          <h3>So much love</h3>
+          <p>May you never doubt for a second how adored you are — today and always.</p>
+        </div>
+        <div class="wish reveal">
+          <span class="wish__icon" aria-hidden="true">🥂</span>
+          <h3>A thousand moments</h3>
+          <p>May we collect little memories together until the whole year feels like ours.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BALLOON WALL / INTERACTIVE -->
+    <section class="section sky-section" id="skyNote">
+      <div class="section__heading reveal">
+        <span class="section__kicker">A sky full of love</span>
+        <h2>Pop a balloon, find a feeling</h2>
+        <p>Every balloon up there is carrying something I wanted to tell you, Sraddha.</p>
+      </div>
+      <div class="sky-section__actions reveal">
+        <button class="btn btn--primary" id="showerBtn" type="button">
+          <span>Fill the sky with love</span> <span aria-hidden="true">💗</span>
+        </button>
+        <button class="btn btn--ghost" id="fireworksBtn" type="button">
+          <span>Make a wish (fireworks)</span> <span aria-hidden="true">🎆</span>
+        </button>
+      </div>
+      <div class="love-counter reveal" id="loveCounter" aria-live="polite">
+        <span class="love-counter__num" id="popsCount">0</span>
+        <span>love notes popped just for you</span>
+      </div>
+    </section>
+
+    <!-- FINALE -->
+    <footer class="finale">
+      <div class="finale__glow" aria-hidden="true"></div>
+      <div class="finale__inner reveal">
+        <span class="finale__heart" aria-hidden="true">♥</span>
+        <p class="finale__script">Here's to you &amp; me</p>
+        <h2>Happy New Year 2027, Sraddha</h2>
+        <p class="finale__note">
+          Thank you for being my favourite part of last year, and my favourite reason
+          to be excited for this one. I love you — more than words, more than balloons,
+          more than all the stars in this sky.
+        </p>
+        <button class="btn btn--primary" id="replayBtn" type="button">
+          <span>Replay the magic</span> <span aria-hidden="true">✨</span>
+        </button>
+        <p class="finale__credit">Made with all my love, just for you ♥</p>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
